@@ -1,0 +1,290 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --white: #ffffff;
+  --off-white: rgba(255, 255, 255, 0.85);
+  --muted: rgba(255, 255, 255, 0.45);
+  --panel-bg: rgba(8, 8, 12, 0.72);
+  --panel-border: rgba(255, 255, 255, 0.1);
+  --accent: #e8d5a3;
+  --accent-dim: rgba(232, 213, 163, 0.6);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'DM Sans', sans-serif;
+  --ease-cinematic: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #080810;
+}
+
+/* ── Map ── */
+#map {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* hide Mapbox logo / attribution for clean demo (keep in prod) */
+.mapboxgl-ctrl-logo,
+.mapboxgl-ctrl-attrib {
+  display: none !important;
+}
+
+/* ── Brand ── */
+.brand {
+  position: fixed;
+  top: 28px;
+  left: 32px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 10;
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.brand-label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--off-white);
+}
+
+/* ── City counter ── */
+.city-counter {
+  position: fixed;
+  top: 28px;
+  right: 32px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  z-index: 10;
+}
+
+.counter-sep {
+  margin: 0 4px;
+  color: var(--panel-border);
+}
+
+/* ── Info panel ── */
+.info-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: linear-gradient(to top, rgba(4, 4, 8, 0.9) 0%, rgba(4, 4, 8, 0.6) 60%, transparent 100%);
+  padding: 60px 40px 36px;
+  pointer-events: none;
+}
+
+.info-inner {
+  max-width: 560px;
+}
+
+.info-country {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-dim);
+  margin-bottom: 8px;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: fadeUp 0.6s var(--ease-cinematic) 0.1s forwards;
+}
+
+.info-city {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 8vw, 96px);
+  font-weight: 300;
+  line-height: 0.92;
+  color: var(--white);
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: fadeUp 0.7s var(--ease-cinematic) 0.2s forwards;
+}
+
+.info-desc {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(15px, 2vw, 18px);
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 420px;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: fadeUp 0.7s var(--ease-cinematic) 0.35s forwards;
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Progress bar ── */
+.progress-bar {
+  margin-top: 28px;
+  width: 200px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 1px;
+  width: 0%;
+  transition: width 0.4s var(--ease-cinematic);
+}
+
+/* ── Controls ── */
+.controls {
+  position: fixed;
+  bottom: 44px;
+  right: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+}
+
+.ctrl-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--panel-border);
+  background: var(--panel-bg);
+  color: var(--off-white);
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+
+.ctrl-btn:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.05);
+}
+
+.ctrl-btn:active {
+  transform: scale(0.96);
+}
+
+.ctrl-play {
+  width: 48px;
+  height: 48px;
+  border-color: var(--accent-dim);
+  color: var(--accent);
+}
+
+.ctrl-play:hover {
+  border-color: var(--accent);
+  background: rgba(232, 213, 163, 0.1);
+}
+
+/* ── Style switcher ── */
+.style-switcher {
+  position: fixed;
+  top: 68px;
+  right: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 10;
+}
+
+.style-btn {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: color 0.2s, border-color 0.2s;
+  text-align: left;
+}
+
+.style-btn:hover {
+  color: var(--off-white);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.style-btn.active {
+  color: var(--accent);
+  border-color: var(--accent-dim);
+}
+
+/* ── City transition animation ── */
+.city-transition .info-country,
+.city-transition .info-city,
+.city-transition .info-desc {
+  animation: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.city-visible .info-country,
+.city-visible .info-city,
+.city-visible .info-desc {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .info-panel {
+    padding: 40px 24px 28px;
+  }
+  .controls {
+    right: 24px;
+    bottom: 32px;
+  }
+  .style-switcher {
+    right: 24px;
+    top: 60px;
+  }
+  .brand {
+    left: 24px;
+  }
+}
